@@ -7,7 +7,6 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -41,11 +40,19 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import {
-  InteractivePrototype,
-  type PrototypeApp,
-  type PrototypeScreen,
-} from "./InteractivePrototype";
+import type { PrototypeApp, PrototypeScreen } from "./InteractivePrototype";
+
+const InteractivePrototype = dynamic(
+  () => import("./InteractivePrototype").then((mod) => mod.InteractivePrototype),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="mb-6 grid min-h-[560px] place-items-center rounded-[2rem] bg-panel text-white" aria-label="Loading interactive prototype">
+        <div className="h-64 w-32 animate-pulse rounded-[2rem] border-8 border-white/20 bg-white/10" />
+      </div>
+    ),
+  },
+);
 
 const HeroScene = dynamic(() => import("./HeroScene"), {
   ssr: false,
@@ -117,7 +124,7 @@ function Reveal({
 }) {
   return (
     <motion.div
-      className={className}
+      className={`min-w-0 ${className ?? ""}`}
       variants={fadeUp}
       custom={delay}
       initial="hidden"
@@ -138,7 +145,7 @@ function CountUp({
   decimals?: number;
   suffix?: string;
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = false;
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
@@ -343,7 +350,7 @@ function Header() {
 
 function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = false;
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -372,7 +379,7 @@ function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:px-8">
         <div className="min-w-0">
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.05}>
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-cream/75 p-1.5 pr-4 text-sm font-bold text-muted shadow-sm backdrop-blur">
+            <div className="flex w-full flex-col items-center justify-center gap-2 rounded-[2rem] border border-line bg-cream/75 p-3 text-center text-sm font-bold text-muted shadow-sm backdrop-blur sm:inline-flex sm:w-auto sm:flex-row sm:flex-wrap sm:rounded-full sm:p-1.5 sm:pr-4 sm:text-left">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-mint px-3 py-1 text-xs font-black uppercase tracking-wide text-white">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
@@ -601,7 +608,7 @@ function ProjectCard({
     <motion.article
       whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
-      className={`group relative overflow-hidden rounded-[2rem] border border-line bg-cream shadow-[0_18px_55px_rgba(17,24,39,0.08)] ${className}`}
+      className={`group relative min-w-0 overflow-hidden rounded-[2rem] border border-line bg-cream shadow-[0_18px_55px_rgba(17,24,39,0.08)] ${className}`}
     >
       {children}
     </motion.article>
@@ -665,7 +672,7 @@ function Work() {
           }
         />
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid min-w-0 gap-6 lg:grid-cols-2">
           <Reveal>
             <ProjectCard className="h-full">
               <div className="relative overflow-hidden bg-panel p-6 text-white sm:p-8">
@@ -697,23 +704,23 @@ function Work() {
                   </span>
                 </div>
 
-                <div className="relative mt-5 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-white/[0.07] p-4">
+                <div className="relative mt-5 grid min-w-0 grid-cols-2 gap-3">
+                  <div className="min-w-0 rounded-2xl bg-white/[0.07] p-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-blue-200">GGStream</p>
-                    <p className="font-display mt-1 text-2xl font-bold">48.3% · 33.8 MB</p>
+                    <p className="font-display mt-1 break-words text-xl font-bold sm:text-2xl">48.3% · 33.8 MB</p>
                   </div>
-                  <div className="rounded-2xl bg-white/[0.07] p-4">
+                  <div className="min-w-0 rounded-2xl bg-white/[0.07] p-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-blue-200">ADV Screen Recorder (recording)</p>
-                    <p className="font-display mt-1 text-2xl font-bold">57.8% · 72.3 MB</p>
+                    <p className="font-display mt-1 break-words text-xl font-bold sm:text-2xl">57.8% · 72.3 MB</p>
                   </div>
                 </div>
 
-                <div className="relative mt-3 grid grid-cols-2 gap-3 text-sm">
-                  <div className="rounded-2xl bg-white/[0.07] p-4">
+                <div className="relative mt-3 grid min-w-0 grid-cols-2 gap-3 text-sm">
+                  <div className="min-w-0 rounded-2xl bg-white/[0.07] p-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-blue-200">Livestream 1080p30</p>
                     <p className="mt-1 font-black">39.5% CPU · 33.9 MB PSS</p>
                   </div>
-                  <div className="rounded-2xl bg-white/[0.07] p-4">
+                  <div className="min-w-0 rounded-2xl bg-white/[0.07] p-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-blue-200">Recording native H.265</p>
                     <p className="mt-1 font-black">43.5% CPU · 39.4 MB PSS</p>
                   </div>
@@ -727,7 +734,7 @@ function Work() {
                   (33.0 to 40.1%) and RAM about 41 MB PSS (38.8 to 44.7 MB).
                 </p>
 
-                <div className="relative mt-5 grid grid-cols-4 gap-3">
+                <div className="relative mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {[
                     ["/projects/ggstream-ready.webp", "GGStream ready to go live screen"],
                     ["/projects/ggstream-live.webp", "GGStream live streaming screen"],
@@ -809,17 +816,17 @@ function Work() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.18 + index * 0.14, duration: 0.55 }}
-                      className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/12 p-4 backdrop-blur"
+                      className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 rounded-2xl border border-white/15 bg-white/12 p-4 backdrop-blur sm:flex sm:gap-4"
                     >
-                      <span className="font-display rounded-xl bg-white px-3 py-2 text-sm font-bold text-ink">
+                      <span className="font-display shrink-0 rounded-xl bg-white px-3 py-2 text-sm font-bold text-ink">
                         {time}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-black">{title}</span>
-                        <span className="text-sm text-blue-100">Facebook Page queue</span>
+                        <span className="block font-black leading-snug">{title}</span>
+                        <span className="block text-sm text-blue-100">Facebook Page queue</span>
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-black ${
+                        className={`col-span-2 ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-xs font-black sm:col-span-1 ${
                           status === "Published" ? "bg-mint text-white" : "bg-sun text-ink"
                         }`}
                       >
@@ -830,7 +837,7 @@ function Work() {
                   ))}
                 </div>
 
-                <div className="relative mt-5 grid grid-cols-3 gap-3">
+                <div className="relative mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {[
                     ["/projects/post-scheduler-create.webp", "Post Scheduler create screen with placeholder Page"],
                     ["/projects/post-scheduler-publish.webp", "Post Scheduler publish queue screen"],
@@ -1162,18 +1169,18 @@ function About() {
               </p>
             </div>
 
-            <dl className="mt-9 grid grid-cols-2 gap-4">
-              <div className="rounded-3xl bg-paper p-5">
-                <dt className="flex items-center gap-2 text-xs font-black uppercase tracking-wide text-muted">
-                  <Database className="h-4 w-4 text-brand" /> Publisher loop
+            <dl className="mt-9 grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
+              <div className="min-w-0 rounded-3xl bg-paper p-4 sm:p-5">
+                <dt className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-normal text-muted sm:gap-2 sm:text-xs sm:tracking-wide">
+                  <Database className="h-5 w-5 shrink-0 text-brand sm:h-4 sm:w-4" /> Publisher loop
                 </dt>
-                <dd className="font-display mt-2 text-3xl font-bold text-ink">1 minute</dd>
+                <dd className="font-display mt-2 text-2xl font-bold leading-tight text-ink sm:text-3xl">1 minute</dd>
               </div>
-              <div className="rounded-3xl bg-paper p-5">
-                <dt className="flex items-center gap-2 text-xs font-black uppercase tracking-wide text-muted">
-                  <Smartphone className="h-4 w-4 text-brand" /> Featured apps
+              <div className="min-w-0 rounded-3xl bg-paper p-4 sm:p-5">
+                <dt className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-normal text-muted sm:gap-2 sm:text-xs sm:tracking-wide">
+                  <Smartphone className="h-5 w-5 shrink-0 text-brand sm:h-4 sm:w-4" /> Featured apps
                 </dt>
-                <dd className="font-display mt-2 text-3xl font-bold text-ink">2 in use</dd>
+                <dd className="font-display mt-2 text-2xl font-bold leading-tight text-ink sm:text-3xl">2 in use</dd>
               </div>
             </dl>
           </article>
@@ -1234,6 +1241,9 @@ function Contact() {
 
       <footer className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-2 py-8 text-sm font-semibold text-muted sm:flex-row">
         <p>© Tek Narayan Chaudhary</p>
+        <a href="/privacy/" className="font-black text-brand hover:underline">
+          Privacy Policy
+        </a>
         <p className="flex items-center gap-2">
           Built with Next.js, Motion and Three.js
           <Sparkles className="h-4 w-4 text-brand" />
@@ -1243,9 +1253,58 @@ function Contact() {
   );
 }
 
+function ConsentBanner() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem("portfolio-consent")) setVisible(true);
+    } catch {}
+  }, []);
+  const choose = (value: "accepted" | "declined") => {
+    try {
+      localStorage.setItem("portfolio-consent", value);
+    } catch {}
+    window.dispatchEvent(new CustomEvent("portfolio-consent", { detail: value }));
+    setVisible(false);
+  };
+  if (!visible) return null;
+  return (
+    <div
+      role="region"
+      aria-label="Cookie consent"
+      className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-3xl border border-line bg-cream/95 p-5 shadow-2xl backdrop-blur sm:inset-x-auto sm:right-5 sm:mx-0"
+    >
+      <p className="font-display text-lg font-bold text-ink">Cookies and privacy</p>
+      <p className="mt-1 text-sm leading-6 text-muted">
+        This site stores only your theme and consent choices. With your permission, the
+        interactive phone also looks up your approximate city and weather. No tracking, no ads.{" "}
+        <a href="/privacy/" className="font-black text-brand hover:underline">
+          Privacy Policy
+        </a>
+      </p>
+      <div className="mt-4 flex gap-3">
+        <button
+          type="button"
+          onClick={() => choose("accepted")}
+          className="rounded-full bg-brand px-5 py-2.5 text-sm font-black text-white"
+        >
+          Accept
+        </button>
+        <button
+          type="button"
+          onClick={() => choose("declined")}
+          className="rounded-full border border-line px-5 py-2.5 text-sm font-black text-ink"
+        >
+          Decline
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function Portfolio() {
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <a
         href="#work"
         className="sr-only z-[60] rounded-full bg-panel px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -1262,6 +1321,7 @@ export default function Portfolio() {
         <About />
         <Contact />
       </main>
+      <ConsentBanner />
     </MotionConfig>
   );
 }

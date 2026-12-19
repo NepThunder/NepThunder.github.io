@@ -435,9 +435,21 @@ export function InteractivePrototype({
         });
       } catch {}
     };
-    void loadPlace();
+    const consented = () => {
+      try {
+        return localStorage.getItem("portfolio-consent") === "accepted";
+      } catch {
+        return false;
+      }
+    };
+    if (consented()) void loadPlace();
+    const onConsent = (event: Event) => {
+      if ((event as CustomEvent).detail === "accepted") void loadPlace();
+    };
+    window.addEventListener("portfolio-consent", onConsent);
     return () => {
       cancelled = true;
+      window.removeEventListener("portfolio-consent", onConsent);
     };
   }, []);
 
@@ -636,11 +648,15 @@ export function InteractivePrototype({
             Phone, Camera, Messages, Contacts or Browser. The camera uses your webcam with browser
             permission, and captures stay temporary until refresh. Nothing is streamed or published.
           </p>
+          <p className="mt-4 max-w-2xl rounded-2xl border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-sm font-bold leading-6 text-amber-100 lg:hidden">
+            Best experienced on desktop. The interactive phone works here, but a larger screen
+            shows the full functionality of the site.
+          </p>
 
           <div className="mt-8 grid max-w-xl grid-cols-2 gap-3" role="tablist" aria-label="Choose app prototype">
             {([
-              { id: "ggstream", name: "GGStream", detail: "Stream and record", icon: Radio, color: "bg-amber-500 text-black", iconSrc: "/projects/ggstream-icon.png" },
-              { id: "post-scheduler", name: "Post Scheduler", detail: "Queue and publish", icon: CalendarDays, color: "bg-blue-500 text-white", iconSrc: "/projects/post-scheduler-icon.png" },
+              { id: "ggstream", name: "GGStream", detail: "Stream and record", icon: Radio, color: "bg-amber-500 text-black", iconSrc: "/projects/ggstream-icon.webp" },
+              { id: "post-scheduler", name: "Post Scheduler", detail: "Queue and publish", icon: CalendarDays, color: "bg-blue-500 text-white", iconSrc: "/projects/post-scheduler-icon.webp" },
             ] as const).map((item) => {
               const Icon = item.icon;
               const active = app === item.id;
@@ -713,7 +729,7 @@ export function InteractivePrototype({
             <div className="absolute -right-[3px] top-28 h-20 w-[3px] rounded-r bg-zinc-700" aria-hidden="true" />
             <div className="absolute -right-[3px] top-52 h-12 w-[3px] rounded-r bg-zinc-700" aria-hidden="true" />
             <div className="pointer-events-none absolute inset-0 z-50 rounded-[2.25rem] bg-gradient-to-br from-white/18 via-transparent to-transparent" aria-hidden="true" />
-            <div className="relative h-[650px] overflow-hidden rounded-[1.9rem] bg-zinc-950 sm:h-[690px]">
+            <div className="relative h-[620px] overflow-hidden rounded-[1.9rem] bg-zinc-950 sm:h-[690px]">
               <div className="absolute left-1/2 top-2.5 z-40 h-4 w-4 -translate-x-1/2 rounded-full bg-black ring-2 ring-zinc-800" aria-hidden="true"><span className="absolute left-1 top-1 h-1.5 w-1.5 rounded-full bg-blue-900" /></div>
 
               <AnimatePresence mode="wait" initial={false}>
@@ -730,7 +746,7 @@ export function InteractivePrototype({
                     <div className="relative flex h-full flex-col px-5 pb-12 pt-12">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <p className="font-display text-5xl font-bold leading-none tracking-tight">{clock}</p>
+                          <p className="font-display text-4xl font-bold leading-none tracking-tight sm:text-5xl">{clock}</p>
                           <p className="mt-2 text-sm font-bold text-white/80">{dateLabel}</p>
                         </div>
                         <div className="rounded-3xl bg-white/15 p-3 text-center backdrop-blur">
@@ -750,7 +766,7 @@ export function InteractivePrototype({
                         <Search className="h-5 w-5" />
                       </button>
 
-                      <div ref={homeGridRef} className="relative mt-6 h-[416px] touch-none">
+                      <div ref={homeGridRef} className="relative mt-6 h-[380px] touch-none sm:h-[416px]">
                         {(Object.keys(iconCells) as PhoneApp[]).filter((id) => !dockOrder.includes(id)).map((id) => {
                           const android = androidApps.find((item) => item.id === id);
                           const label = id === "ggstream" ? "GGStream" : id === "post-scheduler" ? "Post Scheduler" : android?.label ?? String(id);
@@ -767,11 +783,11 @@ export function InteractivePrototype({
                               className="absolute flex w-1/4 cursor-grab touch-none select-none flex-col items-center gap-2 active:cursor-grabbing"
                               aria-label={`Open ${label} app`}
                             >
-                              <span className="relative block h-[4.25rem] w-[4.25rem]">
+                              <span className="relative block h-14 w-14 sm:h-[4.25rem] sm:w-[4.25rem]">
                                 {id === "ggstream" || id === "post-scheduler" ? (
                                   <span className={`block h-full w-full overflow-hidden rounded-[1.35rem] shadow-lg shadow-black/35 ${id === "ggstream" ? "bg-[#1a1617]" : "bg-[#216ccc]"}`}>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src={id === "ggstream" ? "/projects/ggstream-icon.png" : "/projects/post-scheduler-icon.png"} alt={`${label} app icon`} draggable={false} className="pointer-events-none h-full w-full object-cover" />
+                                    <img src={id === "ggstream" ? "/projects/ggstream-icon.webp" : "/projects/post-scheduler-icon.webp"} alt={`${label} app icon`} draggable={false} className="pointer-events-none h-full w-full object-cover" />
                                   </span>
                                 ) : (
                                   <span className={`relative grid h-full w-full place-items-center rounded-full shadow-lg ${android?.className ?? ""}`}>
@@ -787,7 +803,7 @@ export function InteractivePrototype({
                                 ) : null}
                                 {id === "messages" ? <span className="absolute -right-1 -top-1 z-10 grid h-5 min-w-5 place-items-center rounded-full bg-red-500 px-1 text-[10px] font-black text-white">3</span> : null}
                               </span>
-                              <span className="block w-[76px] truncate text-center text-sm font-bold leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">{label}</span>
+                              <span className="block w-full max-w-[76px] truncate text-center text-xs font-bold leading-tight sm:text-sm drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">{label}</span>
                             </button>
                           );
                         })}
@@ -817,7 +833,7 @@ export function InteractivePrototype({
                                   {id === "ggstream" || id === "post-scheduler" ? (
                                     <span className={`block h-full w-full overflow-hidden rounded-2xl shadow-lg ${id === "ggstream" ? "bg-[#1a1617]" : "bg-[#216ccc]"}`}>
                                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                                      <img src={id === "ggstream" ? "/projects/ggstream-icon.png" : "/projects/post-scheduler-icon.png"} alt={`${label} app icon`} draggable={false} className="pointer-events-none h-full w-full object-cover" />
+                                      <img src={id === "ggstream" ? "/projects/ggstream-icon.webp" : "/projects/post-scheduler-icon.webp"} alt={`${label} app icon`} draggable={false} className="pointer-events-none h-full w-full object-cover" />
                                     </span>
                                   ) : (
                                     <span className={`relative grid h-full w-full place-items-center rounded-full shadow-lg ${android?.className ?? ""}`}>
@@ -1682,7 +1698,7 @@ export function InteractivePrototype({
                             <button type="button" onClick={() => openFromHome("ggstream")} className="flex w-full gap-3 text-left transition active:scale-[0.98]">
                               <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl bg-[#1a1617]">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src="/projects/ggstream-icon.png" alt="" className="h-full w-full object-cover" /></span>
+                                <img src="/projects/ggstream-icon.webp" alt="" className="h-full w-full object-cover" /></span>
                               <span className="min-w-0 flex-1">
                                 <span className="flex justify-between gap-3 text-xs font-black text-white/55"><span>GGStream {ggRecording ? formatClock(recordSeconds) : ""}</span><span>Just now</span></span>
                                 <span className="mt-1 block font-black">GGStream</span>
@@ -1700,7 +1716,7 @@ export function InteractivePrototype({
                           <button type="button" onClick={() => openFromHome("post-scheduler")} className="flex w-full gap-3 rounded-3xl bg-white/10 p-4 text-left transition active:scale-[0.98]">
                             <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl bg-[#216ccc]">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src="/projects/post-scheduler-icon.png" alt="" className="h-full w-full object-cover" /></span>
+                              <img src="/projects/post-scheduler-icon.webp" alt="" className="h-full w-full object-cover" /></span>
                             <span className="min-w-0 flex-1">
                               <span className="flex justify-between gap-3 text-xs font-black text-white/55"><span>Post Scheduler</span><span>2m</span></span>
                               <span className="mt-1 block font-black">{queuePaused ? "Queue is paused" : "Queue is up to date"}</span>

@@ -5,6 +5,12 @@ import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
+const originalWarn = console.warn.bind(console);
+console.warn = (...args: unknown[]) => {
+  if (typeof args[0] === "string" && args[0].startsWith("THREE.Clock:")) return;
+  originalWarn(...args);
+};
+
 function OrbitRing({ radius, color, rotation, speed }: { radius: number; color: string; rotation: [number, number, number]; speed: number }) {
   const ref = useRef<THREE.Mesh>(null);
   useFrame((_, delta) => { if (ref.current) ref.current.rotation.z += delta * speed; });
@@ -60,7 +66,7 @@ function makeHomeTexture() {
   const apps: [string, string, string][] = [
     ["GGStream", "#1a1617", "G"], ["Post Scheduler", "#216ccc", "▦"],
   ];
-  const realIcons: Record<string, string> = { GGStream: "/projects/ggstream-icon.png", "Post Scheduler": "/projects/post-scheduler-icon.png" };
+  const realIcons: Record<string, string> = { GGStream: "/projects/ggstream-icon.webp", "Post Scheduler": "/projects/post-scheduler-icon.webp" };
   apps.forEach(([label, color, glyph], index) => {
     const col = index % 4;
     const row = Math.floor(index / 4);
