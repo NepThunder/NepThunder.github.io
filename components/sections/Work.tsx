@@ -215,6 +215,20 @@ export function Work() {
                   ))}
                 </div>
 
+                <div className="relative mt-5 grid min-w-0 grid-cols-2 gap-3 text-sm">
+                  <div className="min-w-0 rounded-2xl bg-white/[0.12] p-4 backdrop-blur">
+                    <p className="text-xs font-bold uppercase tracking-wide text-blue-100">Published so far</p>
+                    <p className="mt-1 font-black">160+ posts, reels &amp; stories</p>
+                  </div>
+                  <div className="min-w-0 rounded-2xl bg-white/[0.12] p-4 backdrop-blur">
+                    <p className="text-xs font-bold uppercase tracking-wide text-blue-100">Including</p>
+                    <p className="mt-1 font-black">81 photos · 20 reels · 49 stories</p>
+                  </div>
+                </div>
+                <p className="relative mt-3 text-xs leading-5 text-blue-100/80">
+                  Published across Pages/Profile, in daily use since 20 November 2026.
+                </p>
+
                 <div className="relative mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {[
                     ["/projects/post-scheduler-create.webp", "Post Scheduler create screen with placeholder Page"],

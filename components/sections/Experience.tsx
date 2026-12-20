@@ -31,7 +31,7 @@ export function Experience() {
                   Android Developer, Nutraclan
                 </h3>
                 <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">
-                  I was the only developer on the Android side of an AI nutrition app built with
+                  I was the sole developer on the Android side of an AI nutrition app built with
                   Flutter, working alongside a separate backend developer.
                 </p>
 
