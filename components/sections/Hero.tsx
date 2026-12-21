@@ -20,7 +20,7 @@ export function Hero() {
   }, [reduceMotion]);
 
   return (
-    <section id="top" className="noise relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:min-h-screen lg:pb-20 lg:pt-40">
+    <section id="top" className="noise relative flex flex-col justify-center overflow-hidden pb-16 pt-32 sm:pt-36 lg:min-h-[min(100svh,920px)] lg:pb-20 lg:pt-40">
       <div className="paper-grid absolute inset-0" aria-hidden="true" />
       <motion.div
         aria-hidden="true"
@@ -142,9 +142,9 @@ export function Hero() {
             className="mt-11 grid w-full max-w-2xl grid-cols-[repeat(3,minmax(0,1fr))] divide-x divide-line rounded-3xl border border-line bg-cream/65 px-2 py-5 shadow-sm backdrop-blur"
           >
             <div className="min-w-0 px-2 text-center sm:px-5 sm:text-left">
-              <dt className="text-[9px] font-black uppercase tracking-[0.06em] text-muted sm:text-[11px] sm:tracking-[0.14em]">Programming</dt>
+              <dt className="text-[9px] font-black uppercase tracking-[0.06em] text-muted sm:text-[11px] sm:tracking-[0.14em]">Programming since</dt>
               <dd className="font-display mt-1 whitespace-nowrap text-lg font-bold text-ink sm:text-3xl">
-                <CountUp value={9} suffix=" yrs" />
+                2017
               </dd>
             </div>
             <div className="min-w-0 px-2 text-center sm:px-5 sm:text-left">
