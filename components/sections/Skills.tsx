@@ -38,7 +38,7 @@ export function Skills() {
   ];
 
   return (
-    <section id="skills" className="scroll-mt-28 px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section id="skills" className="scroll-mt-28 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Skills"

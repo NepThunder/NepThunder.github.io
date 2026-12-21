@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { skills } from "./data";
 
 export function SkillMarquee() {
-  const repeated = [...skills, ...skills];
+  const repeated = [...skills, ...skills, ...skills, ...skills];
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(scrollVelocity, { stiffness: 90, damping: 28, mass: 0.35 });
@@ -19,9 +19,9 @@ export function SkillMarquee() {
     if (velocity > 8) direction.current = -1;
     if (velocity < -8) direction.current = 1;
 
-    const speed = 2.2 + Math.min(Math.abs(velocity) / 90, 8);
+    const speed = 1.1 + Math.min(Math.abs(velocity) / 180, 4);
     const next = x.get() + direction.current * speed * (delta / 1000);
-    x.set((((next % 50) + 50) % 50) - 50);
+    x.set((((next % 25) + 25) % 25) - 25);
   });
 
   return (

@@ -5,7 +5,7 @@ import { Reveal } from "./shared";
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-28 px-4 pb-24 sm:px-6 lg:px-8 lg:pb-32">
+    <section id="about" className="scroll-mt-28 px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
       <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
           <div className="relative h-full overflow-hidden rounded-[2.4rem] bg-brand p-7 text-white shadow-xl shadow-blue-600/20 sm:p-10">
