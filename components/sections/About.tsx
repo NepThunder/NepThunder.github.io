@@ -43,9 +43,9 @@ export function About() {
                 Kotlin, Flutter and Rust.
               </p>
               <p>
-                I have been programming for about nine years across personal, academic,
-                open-source and paid work. The projects I keep returning to are the ones I use
-                myself, because daily use finds the rough edges fast.
+                I started programming around 2017 and have dabbled in many languages since, from
+                C and Java to Python, Kotlin, Flutter and Rust. The projects I keep returning to
+                are the ones I use myself, because daily use finds the rough edges fast.
               </p>
             </div>
 
